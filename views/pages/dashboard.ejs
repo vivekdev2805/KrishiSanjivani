@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | KrishiSanjivani</title>
+  <link rel="stylesheet" href="/css/common.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+  <script>
+  function toggleSidebar(){
+
+    const sidebar = document.querySelector(".sidebar");
+    const mainContent = document.querySelector(".main-content");
+
+    sidebar.classList.toggle("hide");
+    mainContent.classList.toggle("full");
+
+  }
+</script>
+</head>
+<body>
+  <div class="app-layout">
+    <%- include("../partials/sidebar") %>
+
+    <main class="main-content">
+      <%- include("../partials/topbar", { user }) %>
+
+      <section class="hero-card">
+        <div class="hero-overlay">
+          <h1>Welcome <%= user.name %> 👋</h1>
+          <p>Digital Saathi Har Kisan Ke Saath</p>
+        </div>
+      </section>
+
+      <section class="dashboard-grid">
+        <div class="info-card large-card">
+          <h2>Selected Crop: Wheat (गेंहू)</h2>
+          <ul>
+            <li>Season: Rabi</li>
+            <li>Best Month to Sow: November</li>
+            <li>Temperature: 10°C - 25°C</li>
+            <li>India Rank: #1 in production</li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <h3>Reminders & Alerts</h3>
+          <p>Water Today</p>
+          <p>Fertilize in 4 days</p>
+          <p>Pest control check</p>
+        </div>
+
+        <div class="info-card">
+          <h3>Weather & Irrigation</h3>
+          <p>28°C Sunny</p>
+          <p>Moderate rainfall</p>
+          <p>Irrigation suggested</p>
+        </div>
+
+        <div class="info-card">
+          <h3>Recent Issues</h3>
+          <p>Yellow Rust Disease Spotted</p>
+          <p>Aphid Infestation</p>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

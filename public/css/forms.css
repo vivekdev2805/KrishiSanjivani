@@ -1,0 +1,162 @@
+/* =========================
+   FORM PAGE STYLING
+========================= */
+
+.form-wrapper{
+  width:100%;
+  display:flex;
+  justify-content:center;
+  padding:20px;
+}
+
+.form-card{
+  width:100%;
+  max-width:720px;
+  background:rgba(255,255,255,0.78);
+  backdrop-filter:blur(10px);
+  border-radius:28px;
+  padding:40px;
+  box-shadow:0 10px 35px rgba(0,0,0,0.12);
+  border:1px solid rgba(255,255,255,0.4);
+}
+
+.form-title{
+  font-size:42px;
+  font-weight:800;
+  color:#223322;
+  margin-bottom:10px;
+}
+
+.form-subtitle{
+  color:#5f5f5f;
+  margin-bottom:30px;
+  line-height:1.6;
+}
+
+.form-group{
+  margin-bottom:22px;
+}
+
+.form-label{
+  display:block;
+  font-size:15px;
+  font-weight:700;
+  margin-bottom:10px;
+  color:#304530;
+}
+
+.form-input,
+.form-textarea{
+  width:100%;
+  border:none;
+  outline:none;
+  background:#fff;
+  border-radius:18px;
+  padding:16px 18px;
+  font-size:15px;
+  color:#333;
+  box-shadow:0 4px 12px rgba(0,0,0,0.06);
+  transition:0.25s ease;
+}
+
+.form-input:focus,
+.form-textarea:focus{
+  transform:translateY(-2px);
+  box-shadow:0 6px 18px rgba(79,108,61,0.2);
+}
+
+.form-textarea{
+  min-height:160px;
+  resize:none;
+}
+
+.form-btn{
+  width:100%;
+  border:none;
+  padding:16px;
+  border-radius:18px;
+  background:linear-gradient(135deg,#4f6c3d,#365127);
+  color:#fff;
+  font-size:16px;
+  font-weight:700;
+  cursor:pointer;
+  transition:0.25s ease;
+  box-shadow:0 8px 20px rgba(79,108,61,0.25);
+}
+
+.form-btn:hover{
+  transform:translateY(-2px);
+  opacity:0.95;
+}
+
+.success-message{
+  background:#dff5e4;
+  color:#1f6b35;
+  padding:14px 18px;
+  border-radius:14px;
+  margin-bottom:20px;
+  font-weight:600;
+}
+
+.error-message{
+  background:#ffe2e2;
+  color:#b42323;
+  padding:14px 18px;
+  border-radius:14px;
+  margin-bottom:20px;
+  font-weight:600;
+}
+
+/* =========================
+   POPUP
+========================= */
+
+.custom-popup{
+  position:fixed;
+  top:30px;
+  right:30px;
+  background:#223322;
+  color:#fff;
+  padding:18px 22px;
+  border-radius:18px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.25);
+  z-index:9999;
+  animation:slideIn 0.35s ease;
+  min-width:300px;
+}
+
+.popup-success{
+  border-left:6px solid #6edb8f;
+}
+
+.popup-error{
+  border-left:6px solid #ff7c7c;
+}
+
+@keyframes slideIn{
+  from{
+    opacity:0;
+    transform:translateX(100%);
+  }
+  to{
+    opacity:1;
+    transform:translateX(0);
+  }
+}
+
+@media(max-width:768px){
+
+  .form-card{
+    padding:24px;
+  }
+
+  .form-title{
+    font-size:32px;
+  }
+
+}
+
+select.form-input{
+  appearance:none;
+  cursor:pointer;
+}

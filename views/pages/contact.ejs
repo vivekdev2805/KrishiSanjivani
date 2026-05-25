@@ -1,0 +1,165 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Contact Us | KrishiSanjivani</title>
+
+  <link rel="stylesheet" href="/css/common.css">
+  <link rel="stylesheet" href="/css/forms.css">
+  <script>
+  function toggleSidebar(){
+
+    const sidebar = document.querySelector(".sidebar");
+    const mainContent = document.querySelector(".main-content");
+
+    sidebar.classList.toggle("hide");
+    mainContent.classList.toggle("full");
+
+  }
+</script>
+</head>
+
+<body>
+
+<div class="app-layout">
+
+  <%- include("../partials/sidebar", { activePage }) %>
+
+  <main class="main-content">
+
+    <%- include("../partials/topbar", { user }) %>
+
+    <div class="form-wrapper">
+
+      <div class="form-card">
+
+        <h1 class="form-title">Contact Us</h1>
+
+        <p class="form-subtitle">
+          Have questions or need support? Send us a message anytime.
+        </p>
+
+        <% if(success){ %>
+          <div class="custom-popup popup-success">
+            <%= success %>
+          </div>
+        <% } %>
+
+        <% if(error){ %>
+          <div class="custom-popup popup-error">
+            <%= error %>
+          </div>
+        <% } %>
+
+        <form action="/contact-us" method="POST">
+
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+
+            <input
+              type="text"
+              name="name"
+              class="form-input"
+              placeholder="Enter your name"
+              minlength="2"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+
+            <input
+              type="email"
+              name="email"
+              class="form-input"
+              placeholder="Enter your email"
+              required
+            >
+          </div>
+
+          <!-- DROPDOWN SUBJECT -->
+          <div class="form-group">
+            <label class="form-label">Reason</label>
+
+            <select
+              name="subject"
+              class="form-input"
+              required
+            >
+              <option value="">Select a reason</option>
+
+              <option value="Crop Related Help">
+                Crop Related Help
+              </option>
+
+              <option value="Animal Care Support">
+                Animal Care Support
+              </option>
+
+              <option value="Disease Information">
+                Disease Information
+              </option>
+
+              <option value="Technical Issue">
+                Technical Issue
+              </option>
+
+              <option value="Account Problem">
+                Account Problem
+              </option>
+
+              <option value="Suggestion">
+                Suggestion
+              </option>
+
+              <option value="Other">
+                Other
+              </option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Message</label>
+
+            <textarea
+              name="message"
+              class="form-textarea"
+              placeholder="Write your message..."
+              minlength="10"
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" class="form-btn">
+            Send Message
+          </button>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  </main>
+
+</div>
+
+<script>
+  setTimeout(() => {
+    const popup = document.querySelector(".custom-popup");
+
+    if (popup) {
+      popup.style.opacity = "0";
+
+      setTimeout(() => {
+        popup.style.display = "none";
+      }, 500);
+    }
+  }, 3000);
+</script>
+
+</body>
+</html>

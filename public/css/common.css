@@ -1,0 +1,322 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI", Arial, sans-serif;
+}
+
+body{
+  background:#e7dcc7;
+  color:#2d2d2d;
+  overflow-x:hidden;
+}
+
+.app-layout{
+  display:flex;
+  min-height:100vh;
+}
+
+/* SIDEBAR */
+.sidebar{
+  width:270px;
+  background:linear-gradient(
+    180deg,
+    rgba(40,67,38,0.95),
+    rgba(28,48,29,0.92)
+  );
+  color:#fff;
+  padding:24px 18px;
+
+  position:fixed;
+  top:0;
+  left:0;
+
+  height:100vh;
+  overflow-y:auto;
+  z-index:1000;
+
+  transition:0.3s ease;
+}
+
+/* HIDE SIDEBAR */
+.sidebar.hide{
+  transform:translateX(-100%);
+}
+
+.sidebar-brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:28px;
+}
+
+.brand-logo{
+  width:42px;
+  height:42px;
+  object-fit:contain;
+  border-radius:10px;
+}
+
+.sidebar-brand h2{
+  font-size:24px;
+}
+
+.sidebar-menu{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.menu-item{
+  text-decoration:none;
+  color:#f1f1f1;
+  padding:14px 16px;
+  border-radius:14px;
+  background:rgba(255,255,255,0.06);
+  transition:0.2s ease;
+  font-weight:500;
+}
+
+.menu-item:hover,
+.menu-item.active{
+  background:rgba(255,255,255,0.16);
+  transform:translateX(3px);
+}
+
+/* MAIN CONTENT */
+.main-content{
+  flex:1;
+  padding:110px 24px 24px;
+  margin-left:270px;
+  min-height:100vh;
+  transition:0.3s ease;
+}
+
+/* FULL WIDTH WHEN SIDEBAR HIDDEN */
+.main-content.full{
+  margin-left:0;
+}
+
+/* FIXED TOPBAR */
+.topbar{
+  position:fixed;
+  top:0;
+  right:0;
+  left:270px;
+
+  z-index:900;
+
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+
+  padding:18px 24px;
+
+  background:#e7dcc7;
+
+  transition:0.3s ease;
+
+  border-bottom:1px solid rgba(0,0,0,0.05);
+}
+
+/* TOPBAR FULL */
+.main-content.full .topbar{
+  left:0;
+}
+
+/* MENU BUTTON */
+.menu-toggle{
+  border:none;
+  background:#fff;
+
+  width:48px;
+  height:48px;
+
+  min-width:48px;
+  min-height:48px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  border-radius:12px;
+  cursor:pointer;
+
+  font-size:26px;
+  font-weight:700;
+  line-height:1;
+
+  box-shadow:0 5px 15px rgba(0,0,0,0.08);
+
+  transition:0.2s ease;
+
+  flex-shrink:0;
+}
+
+.menu-toggle:hover{
+  transform:scale(1.05);
+}
+
+.topbar-search{
+  flex:1;
+}
+
+.topbar-search input{
+  width:100%;
+  max-width:520px;
+
+  padding:14px 20px;
+
+  border:none;
+  outline:none;
+
+  border-radius:999px;
+
+  background:rgba(255,255,255,0.9);
+
+  font-size:15px;
+
+  box-shadow:0 4px 10px rgba(0,0,0,0.05);
+}
+
+/* RIGHT SIDE */
+.topbar-right{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+/* PROFILE BUTTON */
+.profile-btn{
+  display:flex;
+  align-items:center;
+  gap:10px;
+
+  padding:12px 18px;
+
+  border-radius:999px;
+
+  background:#fff;
+
+  text-decoration:none;
+  color:#2d2d2d;
+
+  font-weight:600;
+
+  box-shadow:0 5px 15px rgba(0,0,0,0.08);
+
+  transition:0.2s ease;
+}
+
+.profile-btn:hover{
+  transform:translateY(-2px);
+  background:#f7f7f7;
+}
+
+.profile-icon{
+  font-size:18px;
+}
+
+/* MOBILE */
+@media(max-width:900px){
+
+  .sidebar{
+    transform:translateX(-100%);
+  }
+
+  .sidebar.show{
+    transform:translateX(0);
+  }
+
+  .main-content{
+    margin-left:0;
+    width:100%;
+  }
+
+  .topbar{
+    left:0;
+    flex-wrap:wrap;
+  }
+
+  .topbar-search{
+    width:100%;
+  }
+
+  .topbar-search input{
+    max-width:100%;
+  }
+
+}
+
+/* =========================
+   SEARCH HISTORY
+========================= */
+
+.topbar-search{
+  position:relative;
+  flex:1;
+}
+
+.search-history-box{
+  position:absolute;
+  top:62px;
+  left:0;
+
+  width:100%;
+  max-width:520px;
+
+  background:#fff;
+
+  border-radius:20px;
+
+  padding:16px;
+
+  box-shadow:0 10px 30px rgba(0,0,0,0.12);
+
+  display:none;
+
+  z-index:2000;
+}
+
+.history-title{
+  font-size:14px;
+  font-weight:700;
+  color:#556b42;
+  margin-bottom:12px;
+}
+
+#searchHistoryList{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+.search-history-chip{
+  border:none;
+
+  padding:10px 14px;
+
+  border-radius:999px;
+
+  background:#edf3e5;
+
+  color:#435835;
+
+  cursor:pointer;
+
+  font-size:13px;
+  font-weight:600;
+
+  transition:0.2s ease;
+}
+
+.search-history-chip:hover{
+  background:#dce8ce;
+  transform:translateY(-1px);
+}
+
+.empty-search{
+  font-size:13px;
+  color:#777;
+}

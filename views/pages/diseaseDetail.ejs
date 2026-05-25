@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title><%= disease.disease_name_en %> | KrishiSanjivani</title>
+
+  <link rel="stylesheet" href="/css/common.css">
+  <link rel="stylesheet" href="/css/diseaseDetail.css">
+</head>
+
+<body>
+<div class="app-layout">
+
+  <%- include("../partials/sidebar", { activePage }) %>
+
+  <main class="main-content">
+
+    <%- include("../partials/topbar", { user }) %>
+
+    <!-- HERO -->
+    <section class="disease-hero">
+
+      <div class="hero-left">
+
+        <span class="disease-badge">
+          <%= disease.category_type %>
+        </span>
+
+        <h1>
+          <%= disease.disease_name_en %>
+        </h1>
+
+        <p class="category-name">
+          <b>Category:</b> <%= disease.category_name_en %>
+        </p>
+
+        <!-- BACK BUTTON -->
+    <div class="back-wrapper">
+
+      <a href="/disease-info" class="back-btn">
+        ← Back to Diseases
+      </a>
+
+    </div>
+      </div>
+
+      <div class="hero-image">
+
+        <img
+          src="/images/<%= disease.image || 'default.jpg' %>"
+          alt="<%= disease.disease_name_en %>"
+        >
+
+      </div>
+
+    </section>
+
+    <!-- DETAILS -->
+    <section class="disease-grid">
+
+      <div class="d-box">
+
+        <h3>Symptoms</h3>
+
+        <p>
+          <%= disease.symptoms_en || "No symptoms available" %>
+        </p>
+
+      </div>
+
+      <div class="d-box">
+
+        <h3>Causes</h3>
+
+        <p>
+          <%= disease.causes_en || "No causes available" %>
+        </p>
+
+      </div>
+
+      <div class="d-box">
+
+        <h3>Prevention</h3>
+
+        <p>
+          <%= disease.prevention_en || "No prevention available" %>
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- TREATMENT -->
+    <section class="treatment-section">
+
+      <div class="treatment-card">
+
+        <h2>Treatment & Care</h2>
+
+        <p>
+          <%= disease.treatment_en || "Proper disease management and expert guidance recommended." %>
+        </p>
+
+      </div>
+
+    </section>
+
+    
+
+  </main>
+
+</div>
+
+</body>
+</html>

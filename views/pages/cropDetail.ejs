@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>
+    <%= crop.name_en || 'Crop' %> Details | KrishiSanjivani
+  </title>
+
+  <link rel="stylesheet" href="/css/common.css" />
+  <link rel="stylesheet" href="/css/cropDetail.css" />
+
+  <script>
+    function toggleSidebar(){
+
+      const sidebar = document.querySelector(".sidebar");
+      const mainContent = document.querySelector(".main-content");
+
+      sidebar.classList.toggle("hide");
+      mainContent.classList.toggle("full");
+
+    }
+  </script>
+</head>
+
+<body>
+
+<div class="app-layout">
+
+  <%- include("../partials/sidebar", { activePage }) %>
+
+  <main class="main-content">
+
+    <%- include("../partials/topbar", { user }) %>
+
+    <!-- HERO -->
+    <section class="crop-hero">
+
+      <div class="hero-content">
+
+        <span class="season-badge">
+          <%= crop.season_en || crop.season || "Season Not Available" %>
+        </span>
+
+        <h1>
+          <%= crop.name_en || "Unknown Crop" %>
+          <span><%= crop.name_hi || "" %></span>
+        </h1>
+
+        <p>
+          <%= crop.short_description_en || "No description available" %>
+        </p>
+
+        <a href="/crops" class="back-btn">
+          ← Back to Crops
+        </a>
+
+      </div>
+
+      <div class="hero-image">
+        <img src="<%= crop.image || '/images/default.jpg' %>" />
+      </div>
+
+    </section>
+
+    <!-- INFO GRID -->
+    <section class="info-grid">
+
+      <div class="info-card">
+        <h2>Climate</h2>
+        <p><%= crop.climate || "Not available" %></p>
+      </div>
+
+      <div class="info-card">
+        <h2>Soil</h2>
+        <p><%= crop.soil || "Not available" %></p>
+      </div>
+
+      <div class="info-card">
+        <h2>Sowing Time</h2>
+        <p><%= crop.sowingTime || "Not available" %></p>
+      </div>
+
+      <div class="info-card">
+        <h2>Irrigation</h2>
+        <p><%= crop.irrigation || "Not available" %></p>
+      </div>
+
+      <div class="info-card">
+        <h2>Fertilizers</h2>
+        <p><%= crop.fertilizers || "Not available" %></p>
+      </div>
+
+      <div class="info-card">
+        <h2>Harvesting</h2>
+        <p><%= crop.harvesting || "Not available" %></p>
+      </div>
+
+    </section>
+
+    <!-- CARE TIPS -->
+    <section class="care-section">
+
+      <div class="section-header">
+        <h2>Crop Care Tips</h2>
+      </div>
+
+      <div class="tips-card">
+
+        <ul>
+
+          <% if (Array.isArray(crop.careTips) && crop.careTips.length) { %>
+
+            <% crop.careTips.forEach((tip) => { %>
+
+              <li><%= tip %></li>
+
+            <% }) %>
+
+          <% } else { %>
+
+            <li>
+              Proper irrigation, fertilization and pest control required
+            </li>
+
+            <li>
+              Regular field monitoring is recommended
+            </li>
+
+          <% } %>
+
+        </ul>
+
+      </div>
+
+    </section>
+
+    <!-- DISEASES -->
+    <section class="disease-section">
+
+      <div class="section-header">
+        <h2>Common Diseases</h2>
+      </div>
+
+      <div class="disease-grid">
+
+        <% if (Array.isArray(diseases) && diseases.length) { %>
+
+          <% diseases.forEach((disease) => { %>
+
+            <div class="disease-card">
+
+              <h3>
+                <%= disease.disease_name_en || "Unknown Disease" %>
+              </h3>
+
+              <p>
+                <b>Symptoms:</b>
+                <%= disease.symptoms_en || "N/A" %>
+              </p>
+
+              <p>
+                <b>Prevention:</b>
+                <%= disease.prevention_en || "N/A" %>
+              </p>
+
+              <div class="disease-actions">
+
+                <a
+                  href="/disease/<%= disease.id %>"
+                  class="view-btn"
+                >
+                  View Details
+                </a>
+
+              </div>
+
+            </div>
+
+          <% }) %>
+
+        <% } else { %>
+
+          <div class="disease-card">
+
+            <p>No disease data available</p>
+
+          </div>
+
+        <% } %>
+
+      </div>
+
+    </section>
+
+  </main>
+
+</div>
+
+</body>
+</html>

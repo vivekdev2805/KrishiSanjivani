@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Disease Info | KrishiSanjivani</title>
+
+  <link rel="stylesheet" href="/css/common.css" />
+  <link rel="stylesheet" href="/css/disease.css" />
+
+  <script>
+    function toggleSidebar(){
+
+      const sidebar = document.querySelector(".sidebar");
+      const mainContent = document.querySelector(".main-content");
+
+      sidebar.classList.toggle("hide");
+      mainContent.classList.toggle("full");
+
+    }
+  </script>
+</head>
+
+<body>
+
+<div class="app-layout">
+
+  <%- include("../partials/sidebar", { activePage }) %>
+
+  <main class="main-content">
+
+    <%- include("../partials/topbar", { user }) %>
+
+    <!-- HERO -->
+    <section class="disease-hero">
+
+      <div>
+        <h1>Disease Information Center</h1>
+
+        <p>
+          Search crop and animal diseases, check symptoms,
+          prevention methods and detailed information.
+        </p>
+      </div>
+
+    </section>
+
+    <!-- SEARCH + FILTER -->
+    <section class="disease-toolbar">
+
+      <div class="search-box">
+
+        <input
+          type="text"
+          id="diseaseSearch"
+          placeholder="Search disease, crop, animal..."
+        />
+
+      </div>
+
+      <div class="filter-group">
+
+        <button class="filter-btn active" data-filter="All">
+          All
+        </button>
+
+        <button class="filter-btn" data-filter="crop">
+          Crop
+        </button>
+
+        <button class="filter-btn" data-filter="animal">
+          Animal
+        </button>
+
+      </div>
+
+    </section>
+
+    <!-- SEARCH HISTORY -->
+    <section class="search-history">
+
+      <h3>Recent Searches</h3>
+
+      <div id="historyContainer" class="history-container">
+
+        <span class="empty-history">
+          No recent searches
+        </span>
+
+      </div>
+
+    </section>
+
+    <!-- DISEASE CARDS -->
+    <section class="cards-grid" id="diseaseGrid">
+
+      <% if (diseases && diseases.length) { %>
+
+        <% diseases.forEach((disease) => { %>
+
+          <article
+            class="disease-card"
+
+            data-type="<%= disease.category_type || '' %>"
+
+            data-name="<%= (disease.disease_name_en || '').toLowerCase() %>"
+
+            data-category="<%= (disease.category_name_en || '').toLowerCase() %>"
+
+            data-symptoms="<%= (disease.symptoms_en || '').toLowerCase() %>"
+          >
+
+            <!-- IMAGE -->
+            <div class="disease-image">
+
+              <img
+                src="/images/<%= disease.image || 'default.jpg' %>"
+                alt="<%= disease.disease_name_en %>"
+              />
+
+              <span class="type-badge">
+                <%= disease.category_type %>
+              </span>
+
+            </div>
+
+            <!-- CONTENT -->
+            <div class="disease-content">
+
+              <div class="card-top">
+
+                <span class="category-label">
+                  <%= disease.category_name_en %>
+                </span>
+
+                <h2>
+                  <%= disease.disease_name_en %>
+                </h2>
+
+              </div>
+
+              <p>
+                <b>Symptoms:</b>
+                <%= disease.symptoms_en %>
+              </p>
+
+              <p>
+                <b>Prevention:</b>
+                <%= disease.prevention_en %>
+              </p>
+
+              <div class="card-actions">
+
+                <a
+                  href="/disease/<%= disease.id %>"
+                  class="primary-btn"
+                >
+                  View Details
+                </a>
+
+              </div>
+
+            </div>
+
+          </article>
+
+        <% }) %>
+
+      <% } else { %>
+
+        <div class="no-results">
+          No disease data found
+        </div>
+
+      <% } %>
+
+    </section>
+
+    <!-- NO RESULTS -->
+    <div id="noResults" class="no-results" style="display:none;">
+      No diseases found
+    </div>
+
+  </main>
+
+</div>
+
+<!-- SCRIPT -->
+<script>
+
+const searchInput =
+  document.getElementById("diseaseSearch");
+
+const filterButtons =
+  document.querySelectorAll(".filter-btn");
+
+const cards =
+  document.querySelectorAll(".disease-card");
+
+const noResults =
+  document.getElementById("noResults");
+
+const historyContainer =
+  document.getElementById("historyContainer");
+
+let activeFilter = "All";
+
+/* =========================
+   SEARCH HISTORY
+========================= */
+
+function saveSearch(query){
+
+  if(!query) return;
+
+  let history =
+    JSON.parse(localStorage.getItem("diseaseHistory")) || [];
+
+  history = history.filter(item => item !== query);
+
+  history.unshift(query);
+
+  history = history.slice(0,5);
+
+  localStorage.setItem(
+    "diseaseHistory",
+    JSON.stringify(history)
+  );
+
+  renderHistory();
+
+}
+
+function renderHistory(){
+
+  const history =
+    JSON.parse(localStorage.getItem("diseaseHistory")) || [];
+
+  if(history.length === 0){
+
+    historyContainer.innerHTML = `
+      <span class="empty-history">
+        No recent searches
+      </span>
+    `;
+
+    return;
+
+  }
+
+  historyContainer.innerHTML = "";
+
+  history.forEach(item => {
+
+    const chip = document.createElement("button");
+
+    chip.className = "history-chip";
+
+    chip.innerText = item;
+
+    chip.onclick = () => {
+
+      searchInput.value = item;
+
+      filterDiseases();
+
+    };
+
+    historyContainer.appendChild(chip);
+
+  });
+
+}
+
+/* =========================
+   FILTER
+========================= */
+
+function filterDiseases(){
+
+  const query =
+    searchInput.value.toLowerCase().trim();
+
+  let count = 0;
+
+  cards.forEach(card => {
+
+    const type = card.dataset.type;
+    const name = card.dataset.name;
+    const category = card.dataset.category;
+    const symptoms = card.dataset.symptoms;
+
+    const matchSearch =
+      name.includes(query) ||
+      category.includes(query) ||
+      symptoms.includes(query);
+
+    let matchFilter = false;
+
+    if(activeFilter === "All"){
+
+      matchFilter = true;
+
+    }
+    else if(activeFilter === "crop"){
+
+      matchFilter = type === "crop";
+
+    }
+    else if(activeFilter === "animal"){
+
+      matchFilter = type === "animal";
+
+    }
+
+    if(matchFilter && matchSearch){
+
+      card.style.display = "flex";
+
+      count++;
+
+    } else {
+
+      card.style.display = "none";
+
+    }
+
+  });
+
+  noResults.style.display =
+    count === 0 ? "block" : "none";
+
+}
+
+/* =========================
+   EVENTS
+========================= */
+
+searchInput.addEventListener("input", filterDiseases);
+
+searchInput.addEventListener("keypress", function(e){
+
+  if(e.key === "Enter"){
+
+    saveSearch(searchInput.value.trim());
+
+  }
+
+});
+
+filterButtons.forEach(btn => {
+
+  btn.addEventListener("click", () => {
+
+    filterButtons.forEach(b =>
+      b.classList.remove("active")
+    );
+
+    btn.classList.add("active");
+
+    activeFilter = btn.dataset.filter;
+
+    filterDiseases();
+
+  });
+
+});
+
+renderHistory();
+
+</script>
+
+</body>
+</html>

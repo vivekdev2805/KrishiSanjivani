@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Feedback | KrishiSanjivani</title>
+
+  <link rel="stylesheet" href="/css/common.css">
+  <link rel="stylesheet" href="/css/forms.css">
+  <script>
+  function toggleSidebar(){
+
+    const sidebar = document.querySelector(".sidebar");
+    const mainContent = document.querySelector(".main-content");
+
+    sidebar.classList.toggle("hide");
+    mainContent.classList.toggle("full");
+
+  }
+</script>
+</head>
+
+<body>
+
+<div class="app-layout">
+
+  <%- include("../partials/sidebar", { activePage }) %>
+
+  <main class="main-content">
+
+    <%- include("../partials/topbar", { user }) %>
+
+    <div class="form-wrapper">
+
+      <div class="form-card">
+
+        <h1 class="form-title">Give Feedback</h1>
+
+        <p class="form-subtitle">
+          Share your experience and suggestions to improve KrishiSanjivani.
+        </p>
+
+        <% if(success){ %>
+          <div class="custom-popup popup-success">
+            <%= success %>
+          </div>
+        <% } %>
+
+        <% if(error){ %>
+          <div class="custom-popup popup-error">
+            <%= error %>
+          </div>
+        <% } %>
+
+        <form action="/feedback" method="POST">
+
+          <div class="form-group">
+            <label class="form-label">Your Feedback</label>
+
+            <textarea
+              name="message"
+              class="form-textarea"
+              placeholder="Write your feedback here..."
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" class="form-btn">
+            Submit Feedback
+          </button>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  </main>
+
+</div>
+
+<script>
+  setTimeout(() => {
+    const popup = document.querySelector(".custom-popup");
+    if(popup){
+      popup.style.display = "none";
+    }
+  }, 3000);
+</script>
+
+</body>
+</html>

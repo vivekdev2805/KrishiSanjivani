@@ -1,0 +1,346 @@
+<div class="topbar">
+
+  <!-- MENU BUTTON -->
+  <button class="menu-toggle" onclick="toggleSidebar()">
+    ☰
+  </button>
+
+  <!-- SEARCH -->
+  <div class="topbar-search">
+
+    <input
+      type="text"
+      id="globalSearch"
+      placeholder="Search crops, animals, diseases..."
+    />
+
+    <!-- SEARCH HISTORY -->
+    <div class="search-history-box" id="searchHistoryBox">
+
+      <div class="history-title">
+        Recent Searches
+      </div>
+
+      <div id="searchHistoryList">
+
+        <div class="empty-search">
+          No recent searches
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- RIGHT -->
+  <div class="topbar-right">
+
+    <!-- SETTINGS BUTTON -->
+    <a href="/settings" class="profile-btn">
+      <span class="profile-icon">👤</span>
+      <span><%= user.name %></span>
+    </a>
+
+  </div>
+
+</div>
+
+<script>
+
+  function toggleSidebar(){
+
+    const sidebar = document.querySelector(".sidebar");
+    const mainContent = document.querySelector(".main-content");
+
+    sidebar.classList.toggle("hide");
+    mainContent.classList.toggle("full");
+
+  }
+
+  /* =========================
+     GLOBAL SEARCH
+  ========================= */
+
+  const searchInput =
+    document.getElementById("globalSearch");
+
+  const historyBox =
+    document.getElementById("searchHistoryBox");
+
+  const historyList =
+    document.getElementById("searchHistoryList");
+
+  /* =========================
+     SEARCH DATA
+  ========================= */
+
+  const diseaseKeywords = [
+
+    "disease",
+    "blight",
+    "rust",
+    "spot",
+    "leaf",
+    "mosaic",
+    "fungal",
+    "viral",
+    "bacterial",
+    "infection",
+    "fever",
+    "mouth",
+    "pox",
+    "mastitis",
+    "panama",
+    "wilt",
+    "rot",
+    "smut",
+    "anthrax",
+    "rabies",
+    "flu",
+    "cold",
+    "diarrhea",
+    "ulcer",
+    "yellow",
+    "curl",
+    "ppr",
+    "fmd",
+    "foot and mouth",
+    "bird flu",
+    "newcastle",
+    "tick fever",
+    "powdery mildew",
+    "downy mildew",
+    "scab",
+    "canker",
+    "root rot",
+    "stem rot",
+    "late blight",
+    "early blight"
+
+  ];
+
+  const animalKeywords = [
+
+    "animal",
+    "cow",
+    "buffalo",
+    "goat",
+    "poultry",
+    "hen",
+    "chicken",
+    "duck",
+    "sheep",
+    "pig",
+    "ox",
+    "bull",
+    "calf",
+    "livestock",
+    "dairy",
+    "cattle"
+
+  ];
+
+  const cropKeywords = [
+
+    "crop",
+    "banana",
+    "wheat",
+    "rice",
+    "mustard",
+    "maize",
+    "corn",
+    "sugarcane",
+    "cotton",
+    "potato",
+    "tomato",
+    "onion",
+    "soybean",
+    "barley",
+    "millet",
+    "pea",
+    "gram",
+    "paddy",
+    "vegetable",
+    "fruit",
+    "farming",
+    "agriculture"
+
+  ];
+
+  /* =========================
+     SHOW HISTORY
+  ========================= */
+
+  searchInput.addEventListener("focus", () => {
+
+    historyBox.style.display = "block";
+
+    renderSearchHistory();
+
+  });
+
+  /* =========================
+     HIDE HISTORY
+  ========================= */
+
+  document.addEventListener("click", (e) => {
+
+    if(
+      !e.target.closest(".topbar-search")
+    ){
+      historyBox.style.display = "none";
+    }
+
+  });
+
+  /* =========================
+     SAVE SEARCH
+  ========================= */
+
+  function saveSearch(query){
+
+    if(!query) return;
+
+    let history =
+      JSON.parse(
+        localStorage.getItem("globalSearchHistory")
+      ) || [];
+
+    history =
+      history.filter(item => item !== query);
+
+    history.unshift(query);
+
+    history = history.slice(0,6);
+
+    localStorage.setItem(
+      "globalSearchHistory",
+      JSON.stringify(history)
+    );
+
+  }
+
+  /* =========================
+     RENDER HISTORY
+  ========================= */
+
+  function renderSearchHistory(){
+
+    const history =
+      JSON.parse(
+        localStorage.getItem("globalSearchHistory")
+      ) || [];
+
+    if(history.length === 0){
+
+      historyList.innerHTML = `
+        <div class="empty-search">
+          No recent searches
+        </div>
+      `;
+
+      return;
+
+    }
+
+    historyList.innerHTML = "";
+
+    history.forEach(item => {
+
+      const chip =
+        document.createElement("button");
+
+      chip.className = "search-history-chip";
+
+      chip.innerText = item;
+
+      chip.onclick = () => {
+
+        searchInput.value = item;
+
+      };
+
+      historyList.appendChild(chip);
+
+    });
+
+  }
+
+  /* =========================
+     KEYWORD CHECKER
+  ========================= */
+
+  function containsKeyword(query, keywords){
+
+    return keywords.some(keyword =>
+      query.includes(keyword)
+    );
+
+  }
+
+  /* =========================
+     ENTER SEARCH
+  ========================= */
+
+  searchInput.addEventListener("keypress", function(e){
+
+    if(e.key === "Enter"){
+
+      const query =
+        searchInput.value.trim();
+
+      saveSearch(query);
+
+      renderSearchHistory();
+
+      if(query){
+
+        const q =
+          query.toLowerCase();
+
+        /* DISEASE */
+        if(
+          containsKeyword(q, diseaseKeywords)
+        ){
+
+          window.location.href =
+            "/disease-info";
+
+        }
+
+        /* ANIMALS */
+        else if(
+          containsKeyword(q, animalKeywords)
+        ){
+
+          window.location.href =
+            "/animals";
+
+        }
+
+        /* CROPS */
+        else if(
+          containsKeyword(q, cropKeywords)
+        ){
+
+          window.location.href =
+            "/crops";
+
+        }
+
+        /* DEFAULT */
+        else{
+
+          window.location.href =
+            "/disease-info";
+
+        }
+
+      }
+
+    }
+
+  });
+
+</script>

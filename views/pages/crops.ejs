@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Crops | KrishiSanjivani</title>
+
+  <link rel="stylesheet" href="/css/common.css" />
+  <link rel="stylesheet" href="/css/crops.css" />
+  <script>
+  function toggleSidebar(){
+
+    const sidebar = document.querySelector(".sidebar");
+    const mainContent = document.querySelector(".main-content");
+
+    sidebar.classList.toggle("hide");
+    mainContent.classList.toggle("full");
+
+  }
+</script>
+</head>
+
+<body>
+
+  <div class="app-layout">
+
+    <%- include("../partials/sidebar", { activePage }) %>
+
+    <main class="main-content">
+
+      <%- include("../partials/topbar", { user }) %>
+
+      <section class="page-header">
+        <h1>Crop Guide</h1>
+
+        <p>
+          Explore all available crops and open detailed guidance for each one.
+        </p>
+      </section>
+
+      <section class="cards-grid">
+
+        <% crops.forEach(crop => { %>
+
+          <div class="entity-card">
+
+            <div class="entity-image">
+
+              <img
+                src="<%= crop.image %>"
+                alt="<%= crop.name_en %>"
+              />
+
+              <span class="badge">
+                <%= crop.season_en %>
+              </span>
+
+            </div>
+
+            <div class="entity-content">
+
+              <h2>
+                <%= crop.name_en %>
+              </h2>
+
+              <p class="hindi-name">
+                <%= crop.name_hi %>
+              </p>
+
+              <p class="entity-text">
+                <%= crop.short_description_en %>
+              </p>
+
+              <div class="card-actions">
+
+                <a
+                  href="/crop-detail/<%= crop.slug %>"
+                  class="primary-btn"
+                >
+                  View Details
+                </a>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        <% }) %>
+
+      </section>
+
+    </main>
+
+  </div>
+
+</body>
+</html>

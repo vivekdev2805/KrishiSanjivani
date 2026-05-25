@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Animals | KrishiSanjivani</title>
+
+  <link rel="stylesheet" href="/css/common.css" />
+  <link rel="stylesheet" href="/css/animals.css" />
+  <script>
+  function toggleSidebar(){
+
+    const sidebar = document.querySelector(".sidebar");
+    const mainContent = document.querySelector(".main-content");
+
+    sidebar.classList.toggle("hide");
+    mainContent.classList.toggle("full");
+
+  }
+</script>
+</head>
+
+<body>
+
+  <div class="app-layout">
+
+    <%- include("../partials/sidebar", { activePage }) %>
+
+    <main class="main-content">
+
+      <%- include("../partials/topbar", { user }) %>
+
+      <section class="page-header">
+
+        <h1>Animal Care</h1>
+
+        <p>
+          Explore all livestock and farm animals with detailed care guidance.
+        </p>
+
+      </section>
+
+      <section class="cards-grid">
+
+        <% animals.forEach(animal => { %>
+
+          <div class="entity-card">
+
+            <div class="entity-image">
+
+              <img
+                src="<%= animal.image %>"
+                alt="<%= animal.name_en %>"
+              />
+
+              <span class="badge">
+                <%= animal.type_en %>
+              </span>
+
+            </div>
+
+            <div class="entity-content">
+
+              <h2>
+                <%= animal.name_en %>
+              </h2>
+
+              <p class="hindi-name">
+                <%= animal.name_hi %>
+              </p>
+
+              <p class="entity-text">
+                <%= animal.short_description_en %>
+              </p>
+
+              <div class="card-actions">
+
+                <a
+                  href="/animal-detail/<%= animal.slug %>"
+                  class="primary-btn"
+                >
+                  View Details
+                </a>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        <% }) %>
+
+      </section>
+
+    </main>
+
+  </div>
+
+</body>
+</html>

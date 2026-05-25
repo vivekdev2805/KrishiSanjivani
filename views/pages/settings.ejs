@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings | KrishiSanjivani</title>
+
+  <link rel="stylesheet" href="/css/common.css" />
+  <link rel="stylesheet" href="/css/settings.css" />
+
+  <script>
+    function toggleSidebar() {
+      const sidebar = document.querySelector(".sidebar");
+      const mainContent = document.querySelector(".main-content");
+
+      sidebar.classList.toggle("hide");
+      mainContent.classList.toggle("full");
+    }
+  </script>
+</head>
+
+<body>
+  <div class="app-layout">
+
+    <%- include("../partials/sidebar", { activePage }) %>
+
+    <main class="main-content">
+
+      <%- include("../partials/topbar", { user }) %>
+
+      <section class="settings-header">
+        <h1>Settings</h1>
+        <p>Manage your account and preferences.</p>
+      </section>
+
+      <% if (typeof success !== "undefined" && success) { %>
+        <div class="message success-message"><%= success %></div>
+      <% } %>
+
+      <% if (typeof error !== "undefined" && error) { %>
+        <div class="message error-message"><%= error %></div>
+      <% } %>
+
+      <section class="settings-grid">
+
+        <!-- ================= PROFILE ================= -->
+        <div class="card profile-card">
+
+          <div class="profile-top">
+            <div class="profile-left">
+
+              <div class="avatar">
+                <%= user.name ? user.name.charAt(0).toUpperCase() : "U" %>
+              </div>
+
+              <div>
+                <h2><%= user.name %></h2>
+                <p><%= user.email %></p>
+              </div>
+
+            </div>
+          </div>
+
+          <form action="/settings/profile" method="POST" class="settings-form">
+
+            <h3>Personal Information</h3>
+
+            <div class="form-grid">
+
+              <div class="field-group">
+                <label>Full Name</label>
+                <input type="text" name="name" value="<%= user.name || '' %>" required />
+              </div>
+
+              <div class="field-group">
+                <label>Email</label>
+                <input type="email" name="email" value="<%= user.email || '' %>" required />
+              </div>
+
+              <div class="field-group">
+                <label>Phone</label>
+                <input type="text" name="phone" value="<%= user.phone || '' %>" />
+              </div>
+
+            </div>
+
+            <button type="submit" class="save-btn">Save Profile</button>
+
+          </form>
+
+        </div>
+
+        <!-- ================= PREFERENCES ================= -->
+        <div class="card">
+
+          <form action="/settings/preferences" method="POST" class="settings-form">
+
+            <h3>Preferences</h3>
+
+            <div class="toggle-row">
+              <span>Crop Updates</span>
+              <input type="checkbox" name="crop_updates" <%= user.crop_updates ? 'checked' : '' %> />
+            </div>
+
+            <div class="toggle-row">
+              <span>Animal Health Alerts</span>
+              <input type="checkbox" name="animal_alerts" <%= user.animal_alerts ? 'checked' : '' %> />
+            </div>
+
+            <button type="submit" class="save-btn">Save Preferences</button>
+
+          </form>
+
+        </div>
+
+        <!-- ================= PASSWORD ================= -->
+        <div class="card">
+
+          <form action="/settings/password" method="POST" class="settings-form">
+
+            <h3>Change Password</h3>
+
+            <div class="field-group">
+              <label>Current Password</label>
+              <input type="password" name="currentPassword" required />
+            </div>
+
+            <div class="field-group">
+              <label>New Password</label>
+              <input type="password" name="newPassword" required />
+            </div>
+
+            <div class="field-group">
+              <label>Confirm New Password</label>
+              <input type="password" name="confirmPassword" required />
+            </div>
+
+            <button type="submit" class="save-btn">Update Password</button>
+
+          </form>
+
+        </div>
+
+        <!-- ================= SUPPORT ================= -->
+        <div class="card">
+
+          <h3>Support</h3>
+
+          <div class="support-item">
+            <strong>Help Center</strong>
+            <p>Access user guides and FAQs</p>
+          </div>
+
+          <div class="support-item">
+            <strong>Contact Support</strong>
+            <p>Email: krishisanjivani656@gmail.com</p>
+          </div>
+
+          <div class="support-item">
+            <strong>Version</strong>
+            <p>v1.0</p>
+          </div>
+
+        </div>
+
+      </section>
+    </main>
+  </div>
+</body>
+</html>

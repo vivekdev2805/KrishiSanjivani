@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Animal Detail</title>
+
+  <link rel="stylesheet" href="/css/common.css">
+  <link rel="stylesheet" href="/css/animalDetail.css">
+
+  <script>
+    function toggleSidebar(){
+
+      const sidebar = document.querySelector(".sidebar");
+      const mainContent = document.querySelector(".main-content");
+
+      sidebar.classList.toggle("hide");
+      mainContent.classList.toggle("full");
+
+    }
+  </script>
+</head>
+
+<body>
+
+<div class="app-layout">
+
+  <%- include("../partials/sidebar", { activePage }) %>
+
+  <main class="main-content">
+
+    <%- include("../partials/topbar", { user }) %>
+
+    <!-- HERO -->
+    <section class="crop-hero">
+
+      <div class="hero-content">
+
+        <span class="season-badge">
+          <%= animal.type_en || "Animal Type" %>
+        </span>
+
+        <h1>
+          <%= animal.name_en || "Unknown Animal" %>
+          <span><%= animal.name_hi || "" %></span>
+        </h1>
+
+        <p>
+          <%= animal.short_description_en || "No description available" %>
+        </p>
+
+        <a href="/animals" class="back-btn">
+          ← Back to Animals
+        </a>
+
+      </div>
+
+      <div class="hero-image">
+        <img src="<%= animal.image || '/images/default.jpg' %>" />
+      </div>
+
+    </section>
+
+    <!-- INFO -->
+    <section class="info-grid">
+
+      <div class="info-card">
+        <h2>Type</h2>
+
+        <p class="info-value">
+          <%= animal.type_en || "Not available" %>
+        </p>
+      </div>
+
+      <div class="info-card">
+        <h2>Habitat</h2>
+
+        <p class="info-value">
+          <%= animal.habitat || "Natural farms / rural areas" %>
+        </p>
+      </div>
+
+    </section>
+
+    <!-- DISEASES -->
+    <section class="disease-section">
+
+      <div class="section-header">
+
+        <h2>Common Diseases</h2>
+
+      </div>
+
+      <div class="disease-grid">
+
+        <% if (Array.isArray(animal.diseases) && animal.diseases.length > 0) { %>
+
+          <% animal.diseases.forEach(d => { %>
+
+            <div class="disease-card">
+
+              <h3>
+                <%= d.disease_name_en || "Unknown Disease" %>
+              </h3>
+
+              <p>
+                <b>Symptoms:</b>
+                <%= d.symptoms_en || "N/A" %>
+              </p>
+
+              <p>
+                <b>Prevention:</b>
+                <%= d.prevention_en || "N/A" %>
+              </p>
+
+              <div class="disease-actions">
+
+                <a
+                  href="/disease/<%= d.id %>"
+                  class="view-btn"
+                >
+                  View Details
+                </a>
+
+              </div>
+
+            </div>
+
+          <% }) %>
+
+        <% } else { %>
+
+          <div class="disease-card">
+
+            <p>
+              No disease data available for this animal.
+            </p>
+
+          </div>
+
+        <% } %>
+
+      </div>
+
+    </section>
+
+  </main>
+
+</div>
+
+</body>
+</html>
